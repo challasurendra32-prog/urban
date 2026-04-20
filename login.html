@@ -1,0 +1,654 @@
+Here is a complete, ready-to-run `login.html` file. It's a modern, responsive login page with client-side validation.
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Sign In | Modern Access Portal</title>
+  <!-- Google Fonts & simple reset -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      position: relative;
+    }
+
+    /* animated background overlay */
+    body::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 20% 30%, rgba(56, 189, 248, 0.08), transparent 70%);
+      pointer-events: none;
+    }
+
+    .login-container {
+      width: 100%;
+      max-width: 460px;
+      z-index: 2;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(0px);
+      border-radius: 2rem;
+      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+      transition: transform 0.2s ease;
+    }
+
+    .card-inner {
+      padding: 2rem 2rem 2.5rem;
+    }
+
+    .brand {
+      text-align: center;
+      margin-bottom: 1.8rem;
+    }
+
+    .brand-icon {
+      background: linear-gradient(120deg, #2563eb, #38bdf8);
+      width: 56px;
+      height: 56px;
+      border-radius: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
+    }
+
+    .brand-icon i {
+      font-size: 28px;
+      color: white;
+    }
+
+    h1 {
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      color: #0f172a;
+      margin-bottom: 0.3rem;
+    }
+
+    .welcome-text {
+      color: #475569;
+      font-size: 0.95rem;
+      font-weight: 500;
+      margin-top: 0.25rem;
+    }
+
+    /* form styles */
+    .input-group {
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .input-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .input-label i {
+      color: #3b82f6;
+      font-size: 0.85rem;
+      width: 18px;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      font-size: 1rem;
+      font-family: 'Inter', monospace;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 1.25rem;
+      background: #ffffff;
+      transition: all 0.2s;
+      outline: none;
+      color: #0f172a;
+      font-weight: 500;
+    }
+
+    .input-field:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    }
+
+    /* password wrapper for icon toggle */
+    .password-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .password-wrapper .input-field {
+      padding-right: 2.8rem;
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 1rem;
+      cursor: pointer;
+      color: #94a3b8;
+      font-size: 1.1rem;
+      transition: color 0.2s;
+      background: transparent;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .toggle-password:hover {
+      color: #2563eb;
+    }
+
+    .extra-options {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 0.8rem 0 1.8rem;
+      font-size: 0.85rem;
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #334155;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .checkbox-label input {
+      width: 17px;
+      height: 17px;
+      accent-color: #2563eb;
+      cursor: pointer;
+    }
+
+    .forgot-link {
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .forgot-link:hover {
+      color: #1e40af;
+      text-decoration: underline;
+    }
+
+    .login-btn {
+      background: linear-gradient(95deg, #2563eb, #1d4ed8);
+      width: 100%;
+      padding: 0.9rem;
+      border: none;
+      border-radius: 2rem;
+      font-size: 1rem;
+      font-weight: 700;
+      color: white;
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 0.25s;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.3);
+    }
+
+    .login-btn i {
+      font-size: 1.1rem;
+      transition: transform 0.2s;
+    }
+
+    .login-btn:hover {
+      background: linear-gradient(95deg, #1d4ed8, #1e3a8a);
+      transform: scale(0.98);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+    }
+
+    .login-btn:active {
+      transform: scale(0.97);
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      margin: 1.8rem 0 1.5rem;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .divider span {
+      padding: 0 12px;
+      color: #64748b;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .social-login {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    .social-btn {
+      background: #f1f5f9;
+      border: none;
+      width: 48px;
+      height: 48px;
+      border-radius: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: #334155;
+      font-size: 1.3rem;
+    }
+
+    .social-btn:hover {
+      background: #e2e8f0;
+      transform: translateY(-2px);
+      color: #0f172a;
+    }
+
+    .signup-prompt {
+      text-align: center;
+      margin-top: 1.8rem;
+      font-size: 0.9rem;
+      color: #475569;
+    }
+
+    .signup-prompt a {
+      color: #2563eb;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .signup-prompt a:hover {
+      text-decoration: underline;
+    }
+
+    .error-message {
+      background: #fee2e2;
+      color: #b91c1c;
+      padding: 0.75rem 1rem;
+      border-radius: 1.2rem;
+      font-size: 0.8rem;
+      margin-bottom: 1.2rem;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      border-left: 4px solid #ef4444;
+      font-weight: 500;
+    }
+
+    .error-message i {
+      font-size: 1rem;
+    }
+
+    .success-toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172aee;
+      backdrop-filter: blur(8px);
+      color: white;
+      padding: 0.7rem 1.5rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.25s ease;
+      pointer-events: none;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+    }
+
+    .success-toast.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 480px) {
+      .card-inner {
+        padding: 1.5rem;
+      }
+      h1 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="login-container">
+  <div class="card">
+    <div class="card-inner">
+      <div class="brand">
+        <div class="brand-icon">
+          <i class="fas fa-key"></i>
+        </div>
+        <h1>Welcome back</h1>
+        <div class="welcome-text">Sign in to your account</div>
+      </div>
+
+      <!-- dynamic error alert -->
+      <div id="errorBox" class="error-message">
+        <i class="fas fa-exclamation-circle"></i>
+        <span id="errorText">Invalid credentials</span>
+      </div>
+
+      <!-- login form -->
+      <form id="loginForm" action="#" method="POST">
+        <div class="input-group">
+          <div class="input-label">
+            <i class="fas fa-envelope"></i>
+            <span>Email address</span>
+          </div>
+          <input type="email" id="email" class="input-field" placeholder="hello@example.com" autocomplete="email" value="demo@access.com">
+        </div>
+
+        <div class="input-group">
+          <div class="input-label">
+            <i class="fas fa-lock"></i>
+            <span>Password</span>
+          </div>
+          <div class="password-wrapper">
+            <input type="password" id="password" class="input-field" placeholder="••••••••" autocomplete="current-password" value="securePass123">
+            <button type="button" class="toggle-password" id="togglePwdBtn" aria-label="Show password">
+              <i class="far fa-eye-slash"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="extra-options">
+          <label class="checkbox-label">
+            <input type="checkbox" id="rememberMe"> Remember me
+          </label>
+          <a href="#" class="forgot-link" id="forgotPasswordLink">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="login-btn" id="loginBtn">
+          <i class="fas fa-arrow-right-to-bracket"></i> Sign in
+        </button>
+      </form>
+
+      <div class="divider">
+        <span>or continue with</span>
+      </div>
+
+      <div class="social-login">
+        <button class="social-btn" id="googleBtn" aria-label="Google login"><i class="fab fa-google"></i></button>
+        <button class="social-btn" id="githubBtn" aria-label="GitHub login"><i class="fab fa-github"></i></button>
+        <button class="social-btn" id="twitterBtn" aria-label="Twitter login"><i class="fab fa-twitter"></i></button>
+      </div>
+
+      <div class="signup-prompt">
+        Don't have an account? <a href="#" id="signupLink">Create account</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- toast notification -->
+<div id="toastMsg" class="success-toast">
+  <i class="fas fa-circle-check"></i>
+  <span id="toastText">Signed in successfully</span>
+</div>
+
+<script>
+  (function() {
+    // DOM elements
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const loginForm = document.getElementById('loginForm');
+    const errorBox = document.getElementById('errorBox');
+    const errorTextSpan = document.getElementById('errorText');
+    const toastMsg = document.getElementById('toastMsg');
+    const toastTextSpan = document.getElementById('toastText');
+    const togglePwdBtn = document.getElementById('togglePwdBtn');
+    const rememberCheck = document.getElementById('rememberMe');
+    const forgotLink = document.getElementById('forgotPasswordLink');
+    const signupLink = document.getElementById('signupLink');
+    const googleBtn = document.getElementById('googleBtn');
+    const githubBtn = document.getElementById('githubBtn');
+    const twitterBtn = document.getElementById('twitterBtn');
+
+    // Helper: show error message
+    function showError(message) {
+      errorTextSpan.innerText = message;
+      errorBox.style.display = 'flex';
+      // auto hide after 4 seconds? optional but friendly
+      setTimeout(() => {
+        if (errorBox.style.display === 'flex') {
+          errorBox.style.display = 'none';
+        }
+      }, 4000);
+    }
+
+    function hideError() {
+      errorBox.style.display = 'none';
+    }
+
+    // Helper: show toast notification
+    function showToast(message, isSuccess = true) {
+      toastTextSpan.innerText = message;
+      toastMsg.classList.add('show');
+      setTimeout(() => {
+        toastMsg.classList.remove('show');
+      }, 2800);
+    }
+
+    // Simulate login validation (demo credentials: any valid email + password length >= 6)
+    // For demonstration, we accept email format and password length >= 4 (realistic demo)
+    // Also demo@access.com / securePass123 works, plus any email with password 'password123'? 
+    // We'll make robust: must be valid email and password non-empty >3 chars.
+    // Additionally if email contains "demo" and password = "demo123" as a showcase.
+    function validateCredentials(email, password) {
+      // email regex basic
+      const emailRegex = /^[^\s@]+@([^\s@]+\.)+[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        return { valid: false, message: 'Please enter a valid email address (e.g., name@domain.com).' };
+      }
+      if (!password || password.trim().length < 4) {
+        return { valid: false, message: 'Password must be at least 4 characters.' };
+      }
+      // Successful demo check: any properly formatted email + password length >=4 will be accepted for demo UX
+      // but we also show a "welcome" toast with the email.
+      return { valid: true, message: 'Login successful' };
+    }
+
+    // Save "remember me" to localStorage (just for demo showing preference)
+    function loadRememberedEmail() {
+      const remembered = localStorage.getItem('rememberedEmail');
+      if (remembered) {
+        emailInput.value = remembered;
+        rememberCheck.checked = true;
+      } else {
+        // prefill demo email but not forced if empty? Already has demo@access.com
+        // but keep consistency
+        if (!emailInput.value) emailInput.value = '';
+      }
+    }
+
+    function handleRememberMe() {
+      if (rememberCheck.checked) {
+        localStorage.setItem('rememberedEmail', emailInput.value);
+      } else {
+        localStorage.removeItem('rememberedEmail');
+      }
+    }
+
+    // simulate login request (async)
+    async function performLogin(email, password) {
+      // Simulate network delay
+      return new Promise((resolve) => {
+        setTimeout(() => {
+          const validation = validateCredentials(email, password);
+          if (validation.valid) {
+            resolve({ success: true, email: email });
+          } else {
+            resolve({ success: false, message: validation.message });
+          }
+        }, 500);
+      });
+    }
+
+    // On form submission
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideError();
+
+      const email = emailInput.value.trim();
+      const password = passwordInput.value; // keep as is, spaces allowed but trimmed inside validator
+      
+      // disable button briefly to avoid double click (UX)
+      const loginBtn = document.getElementById('loginBtn');
+      const originalText = loginBtn.innerHTML;
+      loginBtn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Signing in...';
+      loginBtn.disabled = true;
+
+      const result = await performLogin(email, password);
+      
+      if (result.success) {
+        // success: handle remember me
+        handleRememberMe();
+        // show toast with user greeting
+        showToast(`✨ Welcome back, ${email.split('@')[0]}! Redirecting...`, true);
+        // Simulate redirect / dashboard after 1.2 sec
+        setTimeout(() => {
+          // In a real world, window.location.href = "/dashboard";
+          // For demo we show an alert (non-intrusive but clear)
+          alert(`✅ Demo login successful!\nWelcome ${email}\n\nIn a real app you'd be redirected to dashboard.`);
+          // reset button after alert
+          loginBtn.innerHTML = originalText;
+          loginBtn.disabled = false;
+          // optional reset form if needed
+        }, 1000);
+      } else {
+        // restore button
+        loginBtn.innerHTML = originalText;
+        loginBtn.disabled = false;
+        showError(result.message);
+        // shake effect optional
+        const card = document.querySelector('.card');
+        card.style.transform = 'translateX(4px)';
+        setTimeout(() => { card.style.transform = ''; }, 100);
+        setTimeout(() => { if(card) card.style.transform = ''; }, 150);
+      }
+    });
+
+    // Toggle password visibility
+    let passwordVisible = false;
+    const toggleIcon = togglePwdBtn.querySelector('i');
+    togglePwdBtn.addEventListener('click', () => {
+      passwordVisible = !passwordVisible;
+      if (passwordVisible) {
+        passwordInput.type = 'text';
+        toggleIcon.classList.remove('fa-eye-slash');
+        toggleIcon.classList.add('fa-eye');
+      } else {
+        passwordInput.type = 'password';
+        toggleIcon.classList.remove('fa-eye');
+        toggleIcon.classList.add('fa-eye-slash');
+      }
+    });
+
+    // Forgot password demo interaction
+    forgotLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      showToast('📧 Password reset link sent to your registered email (demo)', true);
+    });
+
+    // Sign up link demo
+    signupLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      showToast('🚀 Create new account — feature coming soon', true);
+      setTimeout(() => {
+        alert('Sign-up demo: This is a front-end prototype.\nIn production, you would be redirected to registration page.');
+      }, 300);
+    });
+
+    // Social login simulations
+    googleBtn.addEventListener('click', () => {
+      showToast('🌐 Google authentication (demo) — welcome guest!', true);
+      setTimeout(() => alert('Demo OAuth: you would be redirected to Google. Logged in as guest@google.com'), 300);
+    });
+    githubBtn.addEventListener('click', () => {
+      showToast('🐙 GitHub login simulation', true);
+      setTimeout(() => alert('GitHub OAuth demo: successful authentication (mock)'), 200);
+    });
+    twitterBtn.addEventListener('click', () => {
+      showToast('🐦 X / Twitter login demo', true);
+      setTimeout(() => alert('Twitter OAuth flow would start here.'), 200);
+    });
+
+    // Load saved email if any
+    loadRememberedEmail();
+
+    // Additional: Real-time clear error when user starts typing
+    const clearErrorOnType = () => hideError();
+    emailInput.addEventListener('input', clearErrorOnType);
+    passwordInput.addEventListener('input', clearErrorOnType);
+
+    // provide hint on page load: pre-filled demo works, but also explain
+    console.log('Login page ready — Demo credentials: any valid email (e.g., user@example.com) + min 4 chars password. Prefilled demo@access.com / securePass123 works');
+    
+    // optional - display helpful tooltip for demo
+    const helperNote = document.createElement('div');
+    helperNote.style.fontSize = '0.7rem';
+    helperNote.style.textAlign = 'center';
+    helperNote.style.marginTop = '1rem';
+    helperNote.style.color = '#cbd5e1';
+    helperNote.style.backgroundColor = 'rgba(0,0,0,0.3)';
+    helperNote.style.padding = '0.3rem 1rem';
+    helperNote.style.borderRadius = '40px';
+    helperNote.style.width = 'fit-content';
+    helperNote.style.margin = '1rem auto 0';
+    helperNote.innerHTML = '🔐 Demo: any email + 4+ chars password works • Prefilled works too';
+    document.querySelector('.login-container').appendChild(helperNote);
+  })();
+</script>
+</body>
+</html>
+```

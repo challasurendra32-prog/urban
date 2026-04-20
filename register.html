@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Create Account | Register</title>
+  <!-- Google Fonts & simple CSS reset -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
+      background: linear-gradient(145deg, #f6f9fc 0%, #eef2f5 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    /* main card container */
+    .register-container {
+      max-width: 520px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 2rem;
+      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.2), 0 4px 12px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+      transition: transform 0.2s ease;
+    }
+
+    .register-container:hover {
+      transform: scale(1.01);
+    }
+
+    /* header area */
+    .form-header {
+      padding: 2rem 2rem 0.5rem 2rem;
+      text-align: center;
+      background: white;
+    }
+
+    .form-header h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #1e2b3c, #2c4b6e);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-header p {
+      color: #5b6f82;
+      font-size: 0.95rem;
+      font-weight: 400;
+      margin-top: 0.25rem;
+    }
+
+    /* progress / step visual (just decorative) */
+    .step-indicator {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin: 1.2rem 2rem 0.5rem 2rem;
+    }
+
+    .step-dot {
+      width: 32px;
+      height: 4px;
+      background: #dce5ec;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+
+    .step-dot.active {
+      background: #2c7da0;
+      width: 44px;
+    }
+
+    /* main form styling */
+    .register-form {
+      padding: 1.5rem 2rem 2rem 2rem;
+    }
+
+    .input-group {
+      margin-bottom: 1.4rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .input-group label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #1f3b4c;
+      margin-bottom: 0.4rem;
+      letter-spacing: -0.2px;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .input-group label i {
+      font-style: normal;
+      font-weight: 500;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      font-size: 0.95rem;
+      font-family: 'Inter', monospace;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 1rem;
+      background: #fefefe;
+      transition: all 0.2s ease;
+      outline: none;
+      color: #0f2b3b;
+      font-weight: 500;
+    }
+
+    .input-field:focus {
+      border-color: #2c7da0;
+      box-shadow: 0 0 0 3px rgba(44, 125, 160, 0.2);
+      background: #ffffff;
+    }
+
+    /* inline row for name/fullname */
+    .name-row {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .name-row .input-group {
+      flex: 1;
+    }
+
+    /* password wrapper (for future toggle but simple now) */
+    .password-wrapper {
+      position: relative;
+    }
+
+    /* checkbox & terms */
+    .checkbox-group {
+      flex-direction: row;
+      align-items: center;
+      gap: 0.7rem;
+      margin: 1rem 0 1.2rem;
+    }
+
+    .checkbox-group input {
+      width: 1.1rem;
+      height: 1.1rem;
+      accent-color: #2c7da0;
+      cursor: pointer;
+    }
+
+    .checkbox-group label {
+      margin-bottom: 0;
+      font-weight: 500;
+      font-size: 0.85rem;
+      color: #2c4a5e;
+      cursor: pointer;
+    }
+
+    .checkbox-group a {
+      color: #2c7da0;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .checkbox-group a:hover {
+      text-decoration: underline;
+    }
+
+    /* submit button */
+    .submit-btn {
+      width: 100%;
+      background: linear-gradient(105deg, #1f5e7e, #2c7da0);
+      border: none;
+      padding: 0.9rem;
+      font-size: 1rem;
+      font-weight: 700;
+      font-family: 'Inter', sans-serif;
+      color: white;
+      border-radius: 2rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      margin-top: 0.5rem;
+      box-shadow: 0 8px 18px -8px rgba(44, 125, 160, 0.4);
+      letter-spacing: 0.3px;
+    }
+
+    .submit-btn:hover {
+      background: linear-gradient(105deg, #17506b, #236b8a);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 22px -10px rgba(44, 125, 160, 0.5);
+    }
+
+    .submit-btn:active {
+      transform: translateY(1px);
+    }
+
+    /* footer login link */
+    .login-redirect {
+      text-align: center;
+      margin-top: 1.8rem;
+      padding-top: 0.8rem;
+      border-top: 1px solid #eef2f8;
+      font-size: 0.9rem;
+      color: #4b6a7f;
+    }
+
+    .login-redirect a {
+      color: #2c7da0;
+      font-weight: 700;
+      text-decoration: none;
+      margin-left: 0.3rem;
+    }
+
+    .login-redirect a:hover {
+      text-decoration: underline;
+    }
+
+    /* error / success messages */
+    .message-area {
+      background: #fef7e0;
+      border-radius: 1rem;
+      padding: 0.8rem 1rem;
+      margin-bottom: 1.2rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      display: none;
+      align-items: center;
+      gap: 0.5rem;
+      border-left: 5px solid #f5b042;
+    }
+
+    .message-area.error {
+      background: #ffe9e9;
+      border-left-color: #e05353;
+      color: #ac3a3a;
+    }
+
+    .message-area.success {
+      background: #e3f7ec;
+      border-left-color: #2c9c5c;
+      color: #1e6b42;
+    }
+
+    .message-area.show {
+      display: flex;
+    }
+
+    /* small helper */
+    .required-star {
+      color: #e25858;
+      margin-left: 2px;
+    }
+
+    @media (max-width: 500px) {
+      .register-container {
+        border-radius: 1.5rem;
+      }
+      .register-form {
+        padding: 1rem 1.5rem 1.8rem;
+      }
+      .form-header {
+        padding: 1.5rem 1.5rem 0.2rem;
+      }
+      .name-row {
+        flex-direction: column;
+        gap: 0;
+      }
+      .step-indicator {
+        margin: 1rem 1.5rem 0rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="register-container">
+  <div class="form-header">
+    <h1>Join the community</h1>
+    <p>Start your journey — it's free and takes a minute</p>
+  </div>
+  <div class="step-indicator">
+    <div class="step-dot active"></div>
+    <div class="step-dot"></div>
+    <div class="step-dot"></div>
+  </div>
+  <div class="register-form">
+    <!-- dynamic message area -->
+    <div id="formMessage" class="message-area"></div>
+
+    <form id="registrationForm" action="#" method="post" novalidate>
+      <div class="name-row">
+        <div class="input-group">
+          <label>First name <span class="required-star">*</span></label>
+          <input type="text" id="firstName" class="input-field" placeholder="e.g., Alex" autocomplete="given-name">
+        </div>
+        <div class="input-group">
+          <label>Last name <span class="required-star">*</span></label>
+          <input type="text" id="lastName" class="input-field" placeholder="e.g., Johnson" autocomplete="family-name">
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label>Email address <span class="required-star">*</span></label>
+        <input type="email" id="email" class="input-field" placeholder="hello@example.com" autocomplete="email">
+      </div>
+
+      <div class="input-group">
+        <label>Create password <span class="required-star">*</span></label>
+        <div class="password-wrapper">
+          <input type="password" id="password" class="input-field" placeholder="••••••••" autocomplete="new-password">
+        </div>
+        <small style="font-size: 0.7rem; color: #6b8ba0; margin-top: 5px;">Min. 8 characters, at least 1 letter & 1 number</small>
+      </div>
+
+      <div class="input-group">
+        <label>Confirm password <span class="required-star">*</span></label>
+        <input type="password" id="confirmPassword" class="input-field" placeholder="••••••••" autocomplete="off">
+      </div>
+
+      <div class="input-group checkbox-group">
+        <input type="checkbox" id="termsCheckbox">
+        <label for="termsCheckbox">
+          I agree to the <a href="#" id="termsLink">Terms of Service</a> and <a href="#" id="privacyLink">Privacy Policy</a> <span class="required-star">*</span>
+        </label>
+      </div>
+
+      <button type="submit" class="submit-btn">Create free account →</button>
+
+      <div class="login-redirect">
+        Already have an account?<a href="#">Sign in</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // DOM elements
+    const form = document.getElementById('registrationForm');
+    const firstName = document.getElementById('firstName');
+    const lastName = document.getElementById('lastName');
+    const email = document.getElementById('email');
+    const password = document.getElementById('password');
+    const confirmPw = document.getElementById('confirmPassword');
+    const termsCheck = document.getElementById('termsCheckbox');
+    const messageDiv = document.getElementById('formMessage');
+
+    // Helper: show message (type: 'error', 'success', or clear)
+    function showMessage(text, type = 'error') {
+      messageDiv.innerHTML = '';
+      // clear all classes
+      messageDiv.classList.remove('show', 'error', 'success');
+      if (!text) return;
+      const icon = type === 'success' ? '✓ ' : '⚠️ ';
+      messageDiv.innerHTML = `<span>${icon} ${text}</span>`;
+      messageDiv.classList.add('show', type);
+      // auto hide success after 4 sec but keep error
+      if (type === 'success') {
+        setTimeout(() => {
+          if (messageDiv.classList.contains('show')) {
+            messageDiv.classList.remove('show');
+          }
+        }, 4500);
+      }
+    }
+
+    function clearMessage() {
+      messageDiv.classList.remove('show', 'error', 'success');
+      messageDiv.innerHTML = '';
+    }
+
+    // Real-time validation (optional, but we reset on focus)
+    const allInputs = [firstName, lastName, email, password, confirmPw];
+    allInputs.forEach(input => {
+      if (input) {
+        input.addEventListener('input', () => {
+          // hide message when user starts typing again (only if it's not success)
+          if (messageDiv.classList.contains('error')) {
+            clearMessage();
+          }
+        });
+      }
+    });
+    termsCheck.addEventListener('change', () => {
+      if (messageDiv.classList.contains('error')) clearMessage();
+    });
+
+    // validate email format
+    function isValidEmail(emailStr) {
+      const emailRegex = /^[^\s@]+@([^\s@]+\.)+[^\s@]+$/;
+      return emailRegex.test(emailStr);
+    }
+
+    // validate password strength: min 8 chars, at least one letter and one digit
+    function isStrongPassword(pwd) {
+      if (!pwd || pwd.length < 8) return false;
+      const hasLetter = /[A-Za-z]/.test(pwd);
+      const hasNumber = /\d/.test(pwd);
+      return hasLetter && hasNumber;
+    }
+
+    // main submit handler
+    function handleRegistration(event) {
+      event.preventDefault();
+
+      // reset old messages
+      clearMessage();
+
+      // get trimmed values
+      const fName = firstName.value.trim();
+      const lName = lastName.value.trim();
+      const emailValue = email.value.trim();
+      const pwdValue = password.value;
+      const confirmValue = confirmPw.value;
+      const termsAccepted = termsCheck.checked;
+
+      // ---- validation ----
+      if (!fName) {
+        showMessage('First name is required.', 'error');
+        firstName.focus();
+        return;
+      }
+      if (!lName) {
+        showMessage('Last name is required.', 'error');
+        lastName.focus();
+        return;
+      }
+      if (!emailValue) {
+        showMessage('Email address is required.', 'error');
+        email.focus();
+        return;
+      }
+      if (!isValidEmail(emailValue)) {
+        showMessage('Please enter a valid email address (e.g., name@domain.com).', 'error');
+        email.focus();
+        return;
+      }
+      if (!pwdValue) {
+        showMessage('Please create a password.', 'error');
+        password.focus();
+        return;
+      }
+      if (!isStrongPassword(pwdValue)) {
+        showMessage('Password must be at least 8 characters and include both letters and numbers.', 'error');
+        password.focus();
+        return;
+      }
+      if (!confirmValue) {
+        showMessage('Please confirm your password.', 'error');
+        confirmPw.focus();
+        return;
+      }
+      if (pwdValue !== confirmValue) {
+        showMessage('Passwords do not match. Please re-enter.', 'error');
+        confirmPw.focus();
+        return;
+      }
+      if (!termsAccepted) {
+        showMessage('You must accept the Terms of Service and Privacy Policy to continue.', 'error');
+        termsCheck.focus();
+        return;
+      }
+
+      // If all passed — simulate successful registration
+      // (In real scenario, you'd send data to backend via fetch/axios)
+      console.log('Registration Data:', {
+        firstName: fName,
+        lastName: lName,
+        email: emailValue,
+        password: pwdValue,
+        terms: termsAccepted
+      });
+
+      // Show success message + optional redirect simulation
+      showMessage(`Welcome, ${fName}! Your account has been successfully created. Redirecting...`, 'success');
+
+      // optional: reset form? we can keep but show success and optionally redirect after delay
+      // For UX, you may reset or keep fields, but let's disable button temporarily to avoid double submit
+      const submitBtn = document.querySelector('.submit-btn');
+      const originalText = submitBtn.innerText;
+      submitBtn.disabled = true;
+      submitBtn.style.opacity = '0.7';
+      submitBtn.innerText = 'Creating account...';
+
+      // Simulate redirect after 2.5 sec (just to demo, can remove if you like)
+      setTimeout(() => {
+        // In a real web app, you could redirect to dashboard or login page.
+        // For demo, we'll just re-enable and show an alert that it's a simulation.
+        submitBtn.disabled = false;
+        submitBtn.style.opacity = '1';
+        submitBtn.innerText = originalText;
+        // Optional: redirect to a "welcome" page (just a placeholder)
+        // window.location.href = "/dashboard.html";
+        // Since it's a demo, we show a confirmation.
+        if (confirm('Demo: Registration success! In production, you would be redirected.\nPress OK to reset the form (test mode).')) {
+          // optionally reset form fields for another test
+          form.reset();
+          clearMessage();
+        } else {
+          // keep success message but reset only message (optional)
+          // we just keep form but clear message maybe
+        }
+        // but ensure success message doesn't stay too long
+        setTimeout(() => {
+          if (messageDiv.classList.contains('success')) {
+            clearMessage();
+          }
+        }, 2000);
+      }, 2200);
+    }
+
+    // Attach event listener
+    form.addEventListener('submit', handleRegistration);
+
+    // Extra: Demo terms & privacy links (just informative)
+    const termsLink = document.getElementById('termsLink');
+    const privacyLink = document.getElementById('privacyLink');
+    if (termsLink) {
+      termsLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        alert('📄 Terms of Service demo: By using this platform, you agree to follow community guidelines and our data processing policies. (simulated)');
+      });
+    }
+    if (privacyLink) {
+      privacyLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        alert('🔒 Privacy Policy demo: We respect your privacy. Your data is encrypted and never sold. Read full policy for details. (simulated)');
+      });
+    }
+
+    // login link demo
+    const loginLink = document.querySelector('.login-redirect a');
+    if (loginLink) {
+      loginLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        alert('✨ Sign in page demo: In a real app you would be redirected to login page. For now, enjoy the registration flow!');
+      });
+    }
+  })();
+</script>
+</body>
+</html>
